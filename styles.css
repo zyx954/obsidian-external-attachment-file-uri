@@ -1,0 +1,23 @@
+.external-attachment-source-link {
+  margin-top: 0.3rem;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.external-attachment-source-link a {
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+.external-attachment-source-link a:hover {
+  color: var(--link-color);
+}
+
+.external-attachment-setting-textarea {
+  width: 100%;
+}
+
+.eafu-internalize-desc {
+  white-space: pre-wrap;
+}

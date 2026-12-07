@@ -1,0 +1,23 @@
+{
+  "name": "external-attachment-file-uri",
+  "version": "0.2.0",
+  "description": "Save pasted and dropped attachments to a folder outside your vault, insert file:/// links, check for broken links, and move them back into the vault.",
+  "main": "main.js",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node esbuild.config.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "attachments"
+  ],
+  "author": "Marshall",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.6.0",
+    "typescript": "^5.8.3"
+  }
+}
