@@ -27,6 +27,7 @@ import {
 import { ExternalAttachmentSettingTab, DEFAULT_SETTINGS } from "./src/settings";
 import type { ExternalAttachmentSettings } from "./src/types";
 import { isPathInsideVault } from "./src/validators";
+import { pathToFileUri } from "./src/path-utils";
 
 const MAX_NOTICE_ITEMS = 8;
 
@@ -674,11 +675,14 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
   }
 
   private ensureExternalImageSourceLink(element: HTMLElement): void {
-    const rawSrc = this.collectExternalPathCandidates(element).find((candidate) => candidate.startsWith("file://"));
-    if (!rawSrc) return;
-
-    const localPath = this.tryResolveLocalPath(rawSrc);
+    // Older Obsidian versions keep the file:/// URL in img.src; newer versions rewrite it
+    // to an app:// resource URL. Accept both and always show the file:/// form.
+    const localPath = this.collectExternalPathCandidates(element)
+      .filter((candidate) => candidate.startsWith("file://") || candidate.startsWith("app://"))
+      .map((candidate) => this.tryResolveLocalPath(candidate))
+      .find((candidate): candidate is string => Boolean(candidate));
     if (!localPath || !existsSync(localPath) || isPathInsideVault(this.app, localPath)) return;
+    const rawSrc = pathToFileUri(localPath);
 
     const host = this.findImageHostElement(element);
     if (!(host instanceof HTMLElement)) return;
@@ -988,12 +992,8 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
       }
     }
 
-    if (value.startsWith("app://local/")) {
-      try {
-        return decodeURIComponent(new URL(value).pathname);
-      } catch {
-        return null;
-      }
+    if (value.startsWith("app://")) {
+      return this.resourceUrlToPath(value);
     }
 
     if (value.startsWith("/")) {
@@ -1001,6 +1001,47 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
     }
 
     return null;
+  }
+
+  /**
+   * Convert an app:// resource URL back to an absolute local path. Obsidian renders
+   * file:/// images as app://<host>/<absolute path>[?<mtime>], the same form that
+   * vault.adapter.getResourcePath() returns. Only the host Obsidian uses for local
+   * resources (or the legacy "local" host) is accepted.
+   */
+  private resourceUrlToPath(value: string): string | null {
+    let url: URL;
+    try {
+      url = new URL(value);
+    } catch {
+      return null;
+    }
+    if (url.protocol !== "app:") return null;
+    if (url.host !== "local" && url.host !== this.getResourceHost()) return null;
+    let path: string;
+    try {
+      path = decodeURIComponent(url.pathname);
+    } catch {
+      return null;
+    }
+    // Windows: app://<host>/C:/dir/file.png -> C:/dir/file.png
+    if (/^\/[A-Za-z]:[\\/]/.test(path)) path = path.slice(1);
+    return path || null;
+  }
+
+  private resourceHost: string | null | undefined;
+
+  private getResourceHost(): string | null {
+    if (this.resourceHost !== undefined) return this.resourceHost;
+    this.resourceHost = null;
+    try {
+      const adapter = this.app.vault.adapter as { getResourcePath?: (path: string) => string };
+      const sample = adapter.getResourcePath?.("probe");
+      if (sample?.startsWith("app://")) this.resourceHost = new URL(sample).host || null;
+    } catch {
+      this.resourceHost = null;
+    }
+    return this.resourceHost;
   }
 
   private async openPathInDefaultApp(path: string): Promise<void> {

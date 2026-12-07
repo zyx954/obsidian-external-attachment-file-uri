@@ -60,8 +60,10 @@ export class ExternalAttachmentSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName("Filename strategy")
       .setDesc(
-        "Fixed: `<timestamp>-<short hash>-<file name>`, for example `20260916-131500-a1b2c3-image.png`. " +
-          "If the name is taken, `-1`, `-2` and so on are appended. Existing files are never overwritten."
+        descWithCode(
+          "Fixed: `<timestamp>-<short hash>-<file name>`, for example `20260916-131500-a1b2c3-image.png`. " +
+            "If the name is taken, `-1`, `-2` and so on are appended. Existing files are never overwritten."
+        )
       );
 
     new Setting(containerEl)
@@ -183,4 +185,20 @@ export class ExternalAttachmentSettingTab extends PluginSettingTab {
           })
       );
   }
+}
+
+/** Setting descriptions are plain text; render `backticked` parts as <code> elements. */
+function descWithCode(text: string): DocumentFragment {
+  const fragment = document.createDocumentFragment();
+  text.split("`").forEach((part, index) => {
+    if (!part) return;
+    if (index % 2 === 1) {
+      const code = document.createElement("code");
+      code.textContent = part;
+      fragment.appendChild(code);
+    } else {
+      fragment.appendChild(document.createTextNode(part));
+    }
+  });
+  return fragment;
 }
