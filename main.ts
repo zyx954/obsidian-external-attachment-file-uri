@@ -659,6 +659,11 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
   }
 
   private decorateExternalImagesInContainer(container: ParentNode): void {
+    // Never touch the editor: an element added inside CodeMirror's contenteditable is
+    // read back as typed text, so Live Preview would write the link into the note.
+    for (const stray of container.querySelectorAll(".cm-editor .external-attachment-source-link")) {
+      stray.remove();
+    }
     if (this.settings.showSourceLinkBelowExternalImages) {
       const images = container.querySelectorAll("img[src], .image-embed[src]");
       for (const image of images) {
@@ -684,8 +689,10 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
     if (!localPath || !existsSync(localPath) || isPathInsideVault(this.app, localPath)) return;
     const rawSrc = pathToFileUri(localPath);
 
+    // Reading view only (see decorateExternalImagesInContainer).
+    if (element.closest(".cm-editor, [contenteditable='true']")) return;
     const host = this.findImageHostElement(element);
-    if (!host?.instanceOf(HTMLElement)) return;
+    if (!host?.instanceOf(HTMLElement) || host.closest(".cm-editor, [contenteditable='true']")) return;
 
     const next = host.nextElementSibling;
     if (next?.instanceOf(HTMLElement) && next.classList.contains("external-attachment-source-link")) {
