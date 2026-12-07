@@ -2,6 +2,8 @@
 
 Save pasted and dropped attachments to a folder outside your vault and insert `file:///` links to them, so large binaries never enter your vault.
 
+![Screenshot](assets/screenshot.png)
+
 ## Features
 
 - **Paste and drop to an external folder**: images and other files pasted or dropped into a note are saved to your external attachment folder and linked with `file:///` Markdown links. Images become embeds (`![500](file:///...)`); other files become links (`[report.pdf](file:///...)`).
