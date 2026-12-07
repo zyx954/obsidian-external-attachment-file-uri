@@ -41,7 +41,7 @@ function showNoticeReport(
 ): void {
   const notice = new Notice("", duration);
   notice.noticeEl.empty();
-  notice.noticeEl.createEl("div", { text: title });
+  notice.noticeEl.createDiv({ text: title });
 
   const shown = items.slice(0, MAX_NOTICE_ITEMS);
   const list = notice.noticeEl.createEl("ul");
@@ -49,12 +49,12 @@ function showNoticeReport(
     list.createEl("li", { text: item });
   }
   if (items.length > shown.length) {
-    notice.noticeEl.createEl("div", {
+    notice.noticeEl.createDiv({
       text: `… and ${items.length - shown.length} more (${items.length} in total)`
     });
   }
   if (footer) {
-    notice.noticeEl.createEl("div", { text: footer });
+    notice.noticeEl.createDiv({ text: footer });
   }
 }
 
@@ -615,7 +615,7 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
     });
 
     const root = this.app.workspace.containerEl;
-    if (!(root instanceof HTMLElement)) return;
+    if (!root.instanceOf(HTMLElement)) return;
 
     const schedule = () => this.scheduleExternalImageSourceLinkRefresh();
     // The callback only rescans everything and never reads attribute records, so no
@@ -654,7 +654,7 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
 
   refreshExternalImageSourceLinks(): void {
     const root = this.app.workspace.containerEl;
-    if (!(root instanceof HTMLElement)) return;
+    if (!root.instanceOf(HTMLElement)) return;
     this.decorateExternalImagesInContainer(root);
   }
 
@@ -662,7 +662,7 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
     if (this.settings.showSourceLinkBelowExternalImages) {
       const images = container.querySelectorAll("img[src], .image-embed[src]");
       for (const image of images) {
-        if (!(image instanceof HTMLElement)) continue;
+        if (!image.instanceOf(HTMLElement)) continue;
         this.ensureExternalImageSourceLink(image);
       }
       return;
@@ -685,21 +685,21 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
     const rawSrc = pathToFileUri(localPath);
 
     const host = this.findImageHostElement(element);
-    if (!(host instanceof HTMLElement)) return;
+    if (!host?.instanceOf(HTMLElement)) return;
 
     const next = host.nextElementSibling;
-    if (next instanceof HTMLElement && next.classList.contains("external-attachment-source-link")) {
+    if (next?.instanceOf(HTMLElement) && next.classList.contains("external-attachment-source-link")) {
       const anchor = next.querySelector("a");
-      if (anchor instanceof HTMLAnchorElement) {
+      if (anchor?.instanceOf(HTMLAnchorElement)) {
         anchor.href = rawSrc;
         anchor.textContent = rawSrc;
       }
       return;
     }
 
-    const wrapper = document.createElement("div");
+    const wrapper = createDiv();
     wrapper.className = "external-attachment-source-link";
-    const anchor = document.createElement("a");
+    const anchor = createEl("a");
     anchor.href = rawSrc;
     anchor.textContent = rawSrc;
     anchor.setAttribute("target", "_blank");
@@ -731,7 +731,7 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
       return require("electron").shell as ShellApi;
     } catch {
       try {
-        const globalRequire = (globalThis as typeof globalThis & {
+        const globalRequire = (window as {
           require?: (id: string) => { shell?: ShellApi };
         }).require;
         return globalRequire?.("electron")?.shell ?? null;
@@ -965,12 +965,12 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
       push(current.getAttribute("data-href"));
       push(current.getAttribute("alt"));
 
-      if (current instanceof HTMLImageElement) {
+      if (current.instanceOf(HTMLImageElement)) {
         push(current.currentSrc);
         push(current.src);
       }
 
-      if (current instanceof HTMLAnchorElement) {
+      if (current.instanceOf(HTMLAnchorElement)) {
         push(current.href);
       }
 
@@ -1083,7 +1083,7 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
   }
 
   private async pickFiles(): Promise<File[]> {
-    const input = document.createElement("input");
+    const input = createEl("input");
     input.type = "file";
     input.multiple = true;
     input.hide();

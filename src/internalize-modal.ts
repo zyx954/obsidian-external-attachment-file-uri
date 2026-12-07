@@ -48,11 +48,11 @@ export class InternalizeModal extends Modal {
     contentEl.addClass("eafu-internalize-modal");
     this.setTitle("Move external attachments into vault");
 
-    contentEl.createEl("div", { text: `Note: ${plan.notePath}` });
-    contentEl.createEl("div", { text: `Target folder: ${plan.targetDir}` });
-    contentEl.createEl("div", { text: "Links are rewritten to ![[file name]], which resolve by file name on every device." });
+    contentEl.createDiv({ text: `Note: ${plan.notePath}` });
+    contentEl.createDiv({ text: `Target folder: ${plan.targetDir}` });
+    contentEl.createDiv({ text: "Links are rewritten to ![[file name]], which resolve by file name on every device." });
     if (plan.referenceCheck === "unavailable") {
-      contentEl.createEl("div", {
+      contentEl.createDiv({
         cls: "mod-warning",
         text: `Other links could not be checked (${plan.referenceCheckError ?? "unknown reason"}). Every file will be copied; no original is moved.`
       });

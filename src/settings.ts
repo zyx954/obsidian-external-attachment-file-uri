@@ -189,15 +189,15 @@ export class ExternalAttachmentSettingTab extends PluginSettingTab {
 
 /** Setting descriptions are plain text; render `backticked` parts as <code> elements. */
 function descWithCode(text: string): DocumentFragment {
-  const fragment = document.createDocumentFragment();
+  const fragment = createFragment();
   text.split("`").forEach((part, index) => {
     if (!part) return;
     if (index % 2 === 1) {
-      const code = document.createElement("code");
+      const code = createEl("code");
       code.textContent = part;
       fragment.appendChild(code);
     } else {
-      fragment.appendChild(document.createTextNode(part));
+      fragment.appendText(part);
     }
   });
   return fragment;

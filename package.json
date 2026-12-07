@@ -1,6 +1,6 @@
 {
   "name": "external-attachment-file-uri",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Save pasted and dropped attachments to a folder outside your vault, insert file:/// links, check for broken links, and move them back into the vault.",
   "main": "main.js",
   "private": true,

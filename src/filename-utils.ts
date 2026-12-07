@@ -9,7 +9,7 @@ export function sanitizeFilename(originalName: string): string {
   const rawBase = originalName.slice(0, Math.max(0, originalName.length - extension.length)) || fallback;
 
   let base = rawBase
-    .replace(/[\/\\]/g, "-")
+    .replace(/[/\\]/g, "-")
     .replace(/[\u0000-\u001f\u007f]/g, "")
     .replace(/\s+/g, " ")
     .trim()
