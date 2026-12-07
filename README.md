@@ -1,4 +1,6 @@
-# External Attachment File URI
+# Attachments Outside Vault
+
+*Formerly named External Attachment File URI. The plugin id `external-attachment-file-uri` is unchanged.*
 
 Save pasted and dropped attachments to a folder outside your vault and insert `file:///` links to them, so large binaries never enter your vault.
 
@@ -25,7 +27,7 @@ After enabling the plugin, open its settings and set **External attachment folde
 | Check external attachment links in current file | Report `file:///` links in the active note whose files are missing. |
 | Move external attachments in current note into vault | Opens a dialog listing the note's external attachments; choose which to move or copy into the vault. |
 
-No hotkeys are assigned by default. To add one, go to **Settings → Hotkeys** and search for "External Attachment File URI".
+No hotkeys are assigned by default. To add one, go to **Settings → Hotkeys** and search for "Attachments Outside Vault".
 
 ## Settings
 
@@ -64,7 +66,7 @@ The plugin makes no network requests. Nothing leaves your device.
 
 ## Installation
 
-From Obsidian: **Settings → Community plugins → Browse**, search for "External Attachment File URI".
+From Obsidian: **Settings → Community plugins → Browse**, search for "Attachments Outside Vault".
 
 Manual: download `main.js`, `manifest.json` and `styles.css` from the latest release into `<vault>/.obsidian/plugins/external-attachment-file-uri/`, then enable the plugin in **Settings → Community plugins**.
 

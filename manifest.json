@@ -1,7 +1,7 @@
 {
   "id": "external-attachment-file-uri",
-  "name": "External Attachment File URI",
-  "version": "0.2.3",
+  "name": "Attachments Outside Vault",
+  "version": "0.2.4",
   "minAppVersion": "1.5.1",
   "description": "Save pasted and dropped attachments to a folder outside your vault, insert file:/// links, check for broken links, and move them back into the vault.",
   "author": "Marshall",

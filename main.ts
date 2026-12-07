@@ -228,7 +228,7 @@ export default class ExternalAttachmentFileUriPlugin extends Plugin {
     if (this.rootMissingNoticeShown && !force) return;
     this.rootMissingNoticeShown = true;
     new Notice(
-      "External Attachment File URI: set an absolute external attachment folder in the plugin settings first. Until then, attachments are handled by Obsidian as usual.",
+      "Attachments Outside Vault: set an absolute external attachment folder in the plugin settings first. Until then, attachments are handled by Obsidian as usual.",
       10000
     );
   }
